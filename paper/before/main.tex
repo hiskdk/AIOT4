@@ -1,0 +1,60 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+
+\title{LabSteward: An AI Agent for Laboratory Asset Management\\(Initial Proposal Draft v0)}
+
+\author{
+  \IEEEauthorblockN{Hao-Wei Chang}
+  \IEEEauthorblockA{Department of Electrical Engineering\\
+  National Chung Hsing University, Taichung, Taiwan\\
+  hiskdk@github.com}
+}
+
+\begin{document}
+\maketitle
+
+\textbf{Draft Provenance Note:} This is an initial English baseline draft (v0) directly translated and adapted from the DIC3 proposal of LabSteward. It represents the early system concept before the OpenSpec-driven academic revision. No experiments have been conducted. The author is affiliated with National Chung Hsing University (NCHU).
+
+\begin{abstract}
+University laboratories hold many instruments and computing servers, but assets often suffer from low utilization and poor record-keeping. We propose LabSteward, an AI agent designed to help university labs manage assets and handle procurement compliance. The system uses a Large Language Model (LLM) combined with a database and external search tools. It aims to support natural language queries for equipment, calculate depreciation, check inventory before buying new items, and generate procurement document drafts. In our future evaluation, we plan to test the agent on 50 lab management and procurement scenarios. We expect the system to reduce administrative burden and prevent duplicate purchases.
+\end{abstract}
+
+\begin{IEEEkeywords}
+AI Agent, Asset Management, Procurement, LLM, Laboratory Automation
+\end{IEEEkeywords}
+
+\section{Introduction}
+University labs often purchase expensive equipment with government grants. However, items are frequently forgotten or under-utilized after projects conclude. When researchers need new equipment, they tend to purchase immediately rather than checking existing stock across laboratories. Furthermore, procurement rules in public universities require multiple price quotes and strict threshold compliance, creating heavy administrative overhead.
+
+Existing university asset systems only provide ledger management and lack intelligent querying or decision support. Standard enterprise software like SAP is too expensive for single labs. General chatbots hallucinate regulatory thresholds and calculation values.
+
+To address these issues, we propose LabSteward, an AI agent architecture. It provides:
+1. Inventory search using natural language.
+2. Mandatory inventory check prior to procurement.
+3. Residual value estimation using formulaic calculation.
+4. Compliance verification against procurement thresholds.
+
+\section{Related Work}
+Recent work in AI agents, such as ReAct and Tool-using LLMs, shows that models can interact with tools to perform complex tasks. In procurement and inventory management, hybrid approaches have demonstrated reduced costs compared to pure LLM reasoning. In asset valuation, regression models are commonly applied to heavy equipment and vehicles. In our project, we combine these concepts into a single laboratory assistant.
+
+\section{Proposed System}
+LabSteward consists of a Planner Agent, a Management Agent (for importing invoices, lending, residual value, and disposal), and a Procurement Agent (for requirement clarification, inventory check, web price comparison, and quote list generation). High-risk operations require human confirmation.
+
+\section{Planned Evaluation}
+We plan to evaluate LabSteward on 50 scenario tasks (25 asset management, 25 procurement) against a manual workflow and a standard LLM baseline. Evaluation metrics will include task success rate, stability across multiple runs, and compliance with rules.
+
+\begin{thebibliography}{00}
+\bibitem{control2013} Control Yuan of Taiwan, ``Investigation Report on Low Utilization of Government-Subsidized Research Instruments,'' 2013.
+\bibitem{duan2025} Y. Duan et al., ``Ask, clarify, optimize: Human-LLM agent collaboration for smarter inventory control,'' arXiv:2601.00121, 2025.
+\bibitem{yao2023react} S. Yao et al., ``ReAct: Synergizing reasoning and acting in language models,'' ICLR 2023.
+\bibitem{yao2024} S. Yao et al., ``$\tau$-bench: A benchmark for tool-agent-user interaction in real-world domains,'' arXiv:2406.12045, 2024.
+\end{thebibliography}
+
+\end{document}

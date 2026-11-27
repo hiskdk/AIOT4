@@ -1,0 +1,6 @@
+schema: spec-driven
+context: |
+  DIC4 transforms the DIC3 LabSteward proposal into an English academic conference manuscript (IEEE format) by Hao-Wei Chang (National Chung Hsing University).
+  Core sections are Abstract, Introduction, and Related Work, supported by System Architecture, Dual-track Valuation, and Evaluation Protocol.
+  This is a design, architecture, and protocol paper without fabricated experimental results.
+  Preserve honest before and after provenance and report external integration gaps.
